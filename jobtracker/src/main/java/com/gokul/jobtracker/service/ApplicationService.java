@@ -17,7 +17,8 @@ import org.springframework.data.domain.Pageable;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 
 @Service
@@ -95,7 +96,18 @@ public DashboardResponse getDashboard() {
 
     return dashboard;
 }
-public Page<Application> getApplicationsWithPagination(Pageable pageable) {
+public Page<Application> getApplicationsWithPagination(
+        int page,
+        int size,
+        String sortField,
+        String sortDirection) {
+
+    Sort sort = sortDirection.equalsIgnoreCase("desc")
+            ? Sort.by(sortField).descending()
+            : Sort.by(sortField).ascending();
+
+    Pageable pageable = PageRequest.of(page, size, sort);
+
     return repository.findAll(pageable);
 }
 }

@@ -19,6 +19,7 @@ import org.springframework.data.web.PageableDefault;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
 @Tag(
     name = "Job Tracker APIs",
     description = "REST APIs for managing job applications"
@@ -66,7 +67,7 @@ public Application getApplicationById(@PathVariable Long id) {
     // UPDATE
     @PutMapping("/{id}")
     public Application updateApplication(@PathVariable Long id,
-                                         @RequestBody Application application) {
+                                         @Valid @RequestBody Application application) {
         return service.updateApplication(id, application);
     }
 
@@ -83,8 +84,20 @@ public DashboardResponse getDashboard() {
 }
 
 @GetMapping("/page")
-public Page<Application> getApplicationsWithPagination(
-        @PageableDefault(page = 0, size = 5) Pageable pageable) {
-    return service.getApplicationsWithPagination(pageable);
+public Page<Application> getApplications(
+
+        @RequestParam(defaultValue = "0") int page,
+
+        @RequestParam(defaultValue = "5") int size,
+
+        @RequestParam(defaultValue = "companyName") String sort,
+
+        @RequestParam(defaultValue = "asc") String direction) {
+
+    return service.getApplicationsWithPagination(
+            page,
+            size,
+            sort,
+            direction);
 }
 }
