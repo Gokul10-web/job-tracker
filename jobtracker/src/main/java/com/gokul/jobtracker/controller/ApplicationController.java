@@ -83,21 +83,18 @@ public DashboardResponse getDashboard() {
     return service.getDashboard();
 }
 
-@GetMapping("/page")
-public Page<Application> getApplications(
+@GetMapping("/search")
+public List<Application> searchApplications(
 
-        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(required = false) String company,
 
-        @RequestParam(defaultValue = "5") int size,
+        @RequestParam(required = false) String status,
 
-        @RequestParam(defaultValue = "companyName") String sort,
+        @RequestParam(required = false) String jobRole) {
 
-        @RequestParam(defaultValue = "asc") String direction) {
-
-    return service.getApplicationsWithPagination(
-            page,
-            size,
-            sort,
-            direction);
+    return service.searchApplications(
+            company,
+            status,
+            jobRole);
 }
 }

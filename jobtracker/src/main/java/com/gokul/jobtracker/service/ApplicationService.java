@@ -19,10 +19,24 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-
+import org.springframework.data.jpa.domain.Specification;
+import com.gokul.jobtracker.specification.ApplicationSpecification;
 
 @Service
 public class ApplicationService {
+    public List<Application> searchApplications(
+        String company,
+        String status,
+        String jobRole) {
+
+    Specification<Application> specification =
+
+            Specification.where(ApplicationSpecification.hasCompany(company))
+                    .and(ApplicationSpecification.hasStatus(status))
+                    .and(ApplicationSpecification.hasJobRole(jobRole));
+
+    return repository.findAll(specification);
+}
 
     private static final Logger logger =
         LoggerFactory.getLogger(ApplicationService.class);
